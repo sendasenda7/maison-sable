@@ -1,0 +1,20 @@
+# Dépendances et builds
+node_modules
+.next
+out
+*.tsbuildinfo
+.vercel
+
+# Secrets : ne jamais envoyer sur GitHub
+.env
+.env.local
+.env*.local
+# … mais le modèle sans secrets doit être versionné
+!.env.example
+
+# Images envoyées depuis l'admin en local
+public/uploads
+
+# Fichiers système
+.DS_Store
+Thumbs.db
