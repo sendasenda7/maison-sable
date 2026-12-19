@@ -6,29 +6,19 @@ import { useCallback, useEffect, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { MODEL_URL } from './model';
 
-/** Mobile : la photo studio. Ordinateur : une image fixe tirée du modèle 3D lui-même,
- * même cadrage et même éclairage, pour que la scène 3D prenne le relais sans saut. */
+/** Image fixe tirée du modèle 3D lui-même (même cadrage, même lumière) :
+ * affichée pendant le chargement, puis la scène 3D prend le relais en fondu, sans saut. */
 function Poster({ alt, hidden }: { alt: string; hidden?: boolean }) {
   return (
-    <>
-      <Image
-        src="/images/produits/sac-heloise-1.webp"
-        alt={alt}
-        fill
-        sizes="90vw"
-        className="rounded-card object-cover shadow-flottant md:hidden"
-        priority
-      />
-      <Image
-        src="/images/site/heloise-3d.webp"
-        alt={alt}
-        fill
-        sizes="(min-width: 1024px) 45vw, 90vw"
-        className={`hidden object-contain transition-opacity duration-700 ease-out md:block ${hidden ? 'opacity-0' : 'opacity-100'}`}
-        priority
-        aria-hidden={hidden || undefined}
-      />
-    </>
+    <Image
+      src="/images/site/heloise-3d.webp"
+      alt={alt}
+      fill
+      sizes="(min-width: 1024px) 45vw, 90vw"
+      className={`object-contain transition-opacity duration-700 ease-out ${hidden ? 'opacity-0' : 'opacity-100'}`}
+      priority
+      aria-hidden={hidden || undefined}
+    />
   );
 }
 
@@ -53,8 +43,8 @@ function supportsWebGL() {
 }
 
 /**
- * Scène 3D de l'accueil (modèle .glb réaliste). Sur mobile, sans WebGL ou si
- * l'utilisateur préfère limiter les animations, on affiche une simple photo.
+ * Scène 3D de l'accueil (modèle .glb réaliste), sur tous les écrans.
+ * Sans WebGL, ou si l'utilisateur préfère limiter les animations, l'image fixe reste affichée.
  */
 export function Hero3D({ label, posterAlt }: { label: string; posterAlt: string }) {
   const reduce = useReducedMotion();
@@ -64,8 +54,8 @@ export function Hero3D({ label, posterAlt }: { label: string; posterAlt: string 
 
   useEffect(() => {
     if (reduce) return;
-    const ok = window.matchMedia('(min-width: 768px)').matches && supportsWebGL();
-    if (!ok) return;
+    // Ordinateur, tablette et téléphone : la 3D s'affiche partout où WebGL est disponible.
+    if (!supportsWebGL()) return;
     let cancelled = false;
     const start = async () => {
       // On vérifie d'abord que le fichier du modèle existe : sinon, la photo reste affichée.

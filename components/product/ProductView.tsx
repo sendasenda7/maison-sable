@@ -134,7 +134,7 @@ export function ProductView({ product, rating }: { product: ProductDetail; ratin
           </ul>
 
           <div className="mt-10">
-            <div role="tablist" aria-label={product.name} className="flex gap-6 border-b border-ligne">
+            <div role="tablist" aria-label={product.name} className="flex gap-4 overflow-x-auto border-b border-ligne [scrollbar-width:none] sm:gap-6">
               {tabs.map((tb) => (
                 <button
                   key={tb.id}
@@ -152,7 +152,7 @@ export function ProductView({ product, rating }: { product: ProductDetail; ratin
                     if (e.key === forward) setTab(tabs[(i + 1) % tabs.length].id);
                     if (e.key === back) setTab(tabs[(i - 1 + tabs.length) % tabs.length].id);
                   }}
-                  className={`relative min-h-[48px] text-sm uppercase tracking-[0.12em] ${tab === tb.id ? 'text-expresso' : 'text-olive-dark hover:text-expresso'}`}
+                  className={`relative min-h-[48px] shrink-0 whitespace-nowrap text-sm uppercase tracking-[0.12em] rtl:tracking-normal ${tab === tb.id ? 'text-expresso' : 'text-olive-dark hover:text-expresso'}`}
                 >
                   {tb.label}
                   {tab === tb.id && <motion.span layoutId="onglet-actif" className="absolute inset-x-0 -bottom-px h-0.5 bg-cognac" />}

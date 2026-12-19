@@ -78,10 +78,17 @@ function Bag() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // La souris oriente le sac ; le défilement le fait tourner sur lui-même.
+  // Écran tactile (pas de survol) : le sac se balance doucement tout seul.
+  const touch = useRef(false);
+  useEffect(() => {
+    touch.current = window.matchMedia('(hover: none)').matches;
+  }, []);
+
+  // La souris (ou un glissement du doigt) oriente le sac ; le défilement le fait tourner sur lui-même.
   useFrame((state, delta) => {
     if (!group.current) return;
-    const targetY = state.pointer.x * 0.6 - 0.3 + scroll.current * Math.PI * 0.9;
+    const sway = touch.current ? Math.sin(state.clock.elapsedTime * 0.6) * 0.45 : 0;
+    const targetY = state.pointer.x * 0.6 - 0.3 + sway + scroll.current * Math.PI * 0.9;
     const targetX = -state.pointer.y * 0.15 + 0.05;
     group.current.rotation.y = THREE.MathUtils.damp(group.current.rotation.y, targetY, 4, delta);
     group.current.rotation.x = THREE.MathUtils.damp(group.current.rotation.x, targetX, 4, delta);
@@ -124,6 +131,7 @@ function Ready({ onReady }: { onReady?: () => void }) {
 export default function BagModelScene({ label, fallback, onReady }: { label: string; fallback: ReactNode; onReady?: () => void }) {
   const wrapper = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
+  const [mobile] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches);
 
   // Met le rendu en pause quand la scène n'est plus à l'écran.
   useEffect(() => {
@@ -138,7 +146,10 @@ export default function BagModelScene({ label, fallback, onReady }: { label: str
       <div ref={wrapper} className="h-full w-full" role="img" aria-label={label}>
         <Canvas
           frameloop={visible ? 'always' : 'never'}
-          dpr={[1, 1.5]}
+          // Résolution plus basse sur téléphone : rendu net et batterie préservée.
+          dpr={mobile ? [1, 1.25] : [1, 1.5]}
+          // Le doigt peut toujours faire défiler la page verticalement par-dessus la scène.
+          style={{ touchAction: 'pan-y' }}
           camera={{ position: [0, 0.3, 6.2], fov: 32 }}
           // Tonemapping « Neutral » : conserve le vrai cognac de la photo (ACES le rougit).
           gl={{ antialias: true, alpha: true, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1.05 }}

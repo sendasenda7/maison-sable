@@ -82,7 +82,7 @@ export function Header() {
           </div>
 
           <Link href={`/${locale}`} className="shrink-0 text-expresso" aria-label={dict.meta.siteName}>
-            <Logo className="h-5 w-[190px] md:h-6 md:w-[230px]" />
+            <Logo className="h-[18px] w-[165px] min-[400px]:h-5 min-[400px]:w-[190px] md:h-6 md:w-[230px]" />
           </Link>
 
           <div className="flex shrink-0 items-center justify-end gap-1 lg:w-1/3">
@@ -99,7 +99,7 @@ export function Header() {
             >
               <IconHeart />
               {wishlist.count > 0 && (
-                <span className="absolute -end-0.5 top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-expresso px-1 text-[11px] font-medium text-creme" aria-hidden="true">
+                <span className="absolute end-0 top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-expresso px-1 text-[11px] font-medium text-creme" aria-hidden="true">
                   {wishlist.count}
                 </span>
               )}
@@ -121,7 +121,7 @@ export function Header() {
                     animate={{ scale: 1, opacity: 1 }}
                     exit={{ scale: 0.4, opacity: 0 }}
                     transition={{ type: 'spring', stiffness: 500, damping: 18 }}
-                    className="absolute -end-0.5 top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-cognac px-1 text-[11px] font-medium text-creme"
+                    className="absolute end-0 top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-cognac px-1 text-[11px] font-medium text-creme"
                     aria-hidden="true"
                   >
                     {count}

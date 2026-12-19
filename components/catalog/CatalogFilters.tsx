@@ -170,10 +170,10 @@ export function CatalogFilters({ children }: { children: React.ReactNode }) {
             <input id="recherche" ref={searchRef} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={c.searchPlaceholder} className="champ ps-12" maxLength={60} />
           </div>
           <div className="flex items-end gap-3">
-            <button type="button" className="btn-contour lg:hidden" aria-expanded={open} aria-controls="filtres" onClick={() => setOpen((o) => !o)}>
+            <button type="button" className="btn-contour flex-1 lg:hidden" aria-expanded={open} aria-controls="filtres" onClick={() => setOpen((o) => !o)}>
               <IconFilter /> {open ? c.hideFilters : c.showFilters}
             </button>
-            <div>
+            <div className="w-[168px] shrink-0">
               <label htmlFor="tri" className="mb-1.5 block text-xs uppercase tracking-large">
                 {c.sort}
               </label>
